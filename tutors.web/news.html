@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Latest news and updates from TutorGE - Educational tips, success stories, and platform updates.">
+    <title>სიახლეები TutorGE</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #2D5BFF;
+            --secondary-color: #FF6B35;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --background: #FFFFFF;
+            --accent: #FFC107;
+            --light-bg: #F8F9FA;
+            --border: #E0E0E0;
+        }
+        
+        ::selection {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+        
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .tbc-logo img {
+            height: 45px;
+            transition: transform 0.3s ease;
+        }
+        
+        .tbc-logo:hover img {
+            transform: scale(1.05);
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-menu a:hover {
+            color: var(--primary-color);
+        }
+        
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 5% 60px;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Search and Filter */
+        .search-section {
+            padding: 40px 5%;
+            background: white;
+            border-bottom: 2px solid var(--border);
+        }
+        
+        .search-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .search-box button {
+            padding: 0.75rem 2rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .search-box button:hover {
+            background: var(--secondary-color);
+        }
+        
+        .category-filter {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .category-btn {
+            padding: 0.5rem 1.5rem;
+            background: var(--light-bg);
+            color: var(--text-dark);
+            border: 2px solid transparent;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .category-btn:hover,
+        .category-btn.active {
+            background: white;
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        /* Featured Post */
+        .featured-post {
+            padding: 60px 5%;
+            background: var(--light-bg);
+        }
+        
+        .featured-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .featured-image {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 5rem;
+        }
+        
+        .featured-content {
+            padding: 3rem;
+        }
+        
+        .featured-badge {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        
+        .featured-content h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+        
+        .post-meta {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .post-meta i {
+            margin-right: 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        .featured-content p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .btn-read-more {
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-read-more:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(45, 91, 255, 0.3);
+        }
+        
+        /* News Grid */
+        .news-section {
+            padding: 80px 5%;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--text-dark);
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .news-card {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .news-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .news-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .category-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: rgba(255,255,255,0.9);
+            color: var(--primary-color);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .news-content {
+            padding: 1.5rem;
+        }
+        
+        .news-date {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .news-date i {
+            color: var(--primary-color);
+        }
+        
+        .news-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            line-height: 1.4;
+        }
+        
+        .news-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+        
+        .read-more-link {
+            color: var(--primary-color);
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s ease;
+        }
+        
+        .read-more-link:hover {
+            gap: 1rem;
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 3rem;
+        }
+        
+        .pagination button {
+            padding: 0.75rem 1.25rem;
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .pagination button:hover,
+        .pagination button.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        /* Newsletter */
+        .newsletter-section {
+            padding: 80px 5%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+        }
+        
+        .newsletter-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .newsletter-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        
+        .newsletter-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            min-width: 250px;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+        }
+        
+        .newsletter-form button {
+            padding: 1rem 3rem;
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .newsletter-form button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 30px 5%;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 70px);
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+                transition: left 0.3s ease;
+                align-items: flex-start;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .featured-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-image {
+                min-height: 300px;
+            }
+            
+            .featured-content {
+                padding: 2rem;
+            }
+            
+            .featured-content h2 {
+                font-size: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .search-container {
+                flex-direction: column;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input,
+            .newsletter-form button {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .page-header {
+                padding: 80px 5% 40px;
+            }
+            
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-filter {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <a href="https://www.tbceducation.ge/" class="tbc-logo" target="_blank" rel="noopener">
+                <img src="https://www.tbceducation.ge/img/logo.svg" alt="TBC Education">
+            </a>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">მთავარი / Home</a></li>
+                <li><a href="about.html">ჩვენს შესახებ / About</a></li>
+                <li><a href="services.html">სერვისები / Services</a></li>
+                <li><a href="news.html">სიახლეები / News</a></li>
+                <li><a href="contact.html">კონტაქტი / Contact</a></li>
+            </ul>
+            
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>სიახლეები და განახლებები</h1>
+    </section>
+
+    <!-- Search and Filter -->
+    <section class="search-section">
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" placeholder="მოძებნეთ სიახლეები... / Search news...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            <div class="category-filter">
+                <button class="category-btn active">ყველა</button>
+                <button class="category-btn">პლატფორმის განახლებები</button>
+                <button class="category-btn">წარმატების ისტორიები</button>
+                <button class="category-btn">საგანმანათლებლო რჩევები</button>
+                <button class="category-btn">ღონისძიებები</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Post -->
+    <section class="featured-post">
+        <div class="featured-container">
+            <div class="featured-image">
+                <i class="fas fa-newspaper"></i>
+            </div>
+            <div class="featured-content">
+                <span class="featured-badge">გამორჩეული</span>
+                <h2>TutorGE აფართოებს ქსელს ზუგდიდსა და გორში</h2>
+                <div class="post-meta">
+                    <span><i class="far fa-calendar"></i>15 იანვარი, 2026</span>
+                    <span><i class="far fa-user"></i>TutorGE Team</span>
+                    <span><i class="far fa-clock"></i>3 წუთი</span>
+                </div>
+                <p>ჩვენ მოხარულები ვართ გამოვაცხადოთ, რომ TutorGE აფართოებს თავის ქსელს ორ ახალ ქალაქში - ზუგდიდსა და გორში. ამ ექსპანსიით, საქართველოს რეგიონული მოსწავლეები მიიღებენ წვდომას იმავე ხარისხის რეპეტიტორებზე, რომლებიც ხელმისაწვდომია თბილისში...</p>
+                <a href="#" class="btn-read-more">სრულად წაკითხვა / Read More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Grid -->
+    <section class="news-section">
+        <h2 class="section-title">ბოლო სიახლეები</h2>
+        
+        <div class="news-grid">
+            <div class="news-card">
+                <div class="news-image">
+                    <span class="category-badge">წარმატება</span>
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <div class="news-content">
+                    <div class="news-date">
+                        <i class="far fa-calendar"></i>
+                        12 იანვარი, 2026
+                    </div>
+                    <h3>ჩვენი სტუდენტები გაიმარჯვეს საერთო გამოცდებში</h3>
+                    <p>TutorGE-ს 200+ მოსწავლემ მიაღწია 90%-ზე მეტ შედეგს 2025 წლის საერთო გამოცდებში. განსაკუთრებული წარმატება დაფიქსირდა მათემატიკასა და ფიზიკაში...</p>
+                    <a href="#" class="read-more-link">
+                        სრულად <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="news-card">
+                <div class="news-image">
+                    <span class="category-badge">განახლება</span>
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <div class="news-content">
+                    <div class="news-date">
+                        <i class="far fa-calendar"></i>
+                        10 იანვარი, 2026
+                    </div>
+                    <h3>ახალი ფუნქცია: AI-ით დაფუძნებული რეპეტიტორის შერჩევა</h3>
+                    <p>დავნერგეთ ხელოვნური ინტელექტის ტექნოლოგია, რომელიც სტუდენტებს ეხმარება იპოვონ იდეალური რეპეტიტორი მათი სწავლის სტილის საფუძველზე...</p>
+                    <a href="#" class="read-more-link">
+                        სრულად <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="news-card">
+                <div class="news-image">
+                    <span class="category-badge">რჩევები</span>
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <div class="news-content">
+                    <div class="news-date">
+                        <i class="far fa-calendar"></i>
+                        8 იანვარი, 2026
+                    </div>
+                    <h3>10 რჩევა ეფექტური ონლაინ სწავლებისთვის</h3>
+                    <p>ონლაინ სწავლა საუკეთესო შედეგებისთვის საჭიროებს გარკვეულ სტრატეგიებს. ჩვენი ექსპერტები გიზიარებენ რჩევებს, თუ როგორ გახადოთ ონლაინ სესიები უფრო პროდუქტიული...</p>
+                    <a href="#" class="read-more-link">
+                        სრულად <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="news-card">
+                <div class="news-image">
+                    <span class="category-badge">პარტნიორობა</span>
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <div class="news-content">
+                    <div class="news-date">
+                        <i class="far fa-calendar"></i>
+                        5 იანვარი, 2026
+                    </div>
+                    <h3>პარტნიორობა TSU-სთან - სტიპენდიები საუკეთესო სტუდენტებისთვის</h3>
+                    <p>ვამცნობთ პარტნიორობის დაწყებას თბილისის სახელმწიფო უნივერსიტეტთან. TutorGE-ს საუკეთესო სტუდენტები მიიღებენ სტიპენდიებს...</p>
+                    <a href="#" class="read-more-link">
+                        სრულად <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="news-card">
+                <div class="news-image">
+                    <span class="category-badge">ღონისძიება</span>
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="news-content">
+                    <div class="news-date">
+                        <i class="far fa-calendar"></i>
+                        3 იანვარი, 2026
+                    </div>
+                    <h3>უფასო ღია ლექცია: SAT მომზადების სტრატეგიები</h3>
+                    <p>20 იანვარს გაიმართება უფასო ონლაინ ლექცია SAT მომზადების საუკეთესო სტრატეგიებზე. ლექციას ჩაატარებს ჩვენი ტოპ რეპეტიტორი...</p>
+                    <a href="#" class="read-more-link">
+                        სრულად <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="news-card">
+                <div class="news-image">
+                    <span class="category-badge">წარმატება</span>
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="news-content">
+                    <div class="news-date">
+                        <i class="far fa-calendar"></i>
+                        1 იანვარი, 2026
+                    </div>
+                    <h3>2025 წლის შედეგები: 12,000+ დასრულებული სესია</h3>
+                    <p>2025 წელს TutorGE-ზე დაფიქსირდა რეკორდული რაოდენობის სესიები და მომხმარებლები. ჩვენ მადლიერი ვართ ყველა მოსწავლისა და რეპეტიტორის მხრიდან გამოჩენილი ნდობისთვის...</p>
+                    <a href="#" class="read-more-link">
+                        სრულად <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pagination -->
+        <div class="pagination">
+            <button><i class="fas fa-chevron-left"></i></button>
+            <button class="active">1</button>
+            <button>2</button>
+            <button>3</button>
+            <button>4</button>
+            <button><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section">
+        <h2>გამოიწერეთ ჩვენი სიახლეები</h2>
+        <p>მიიღეთ უახლესი ინფორმაცია და საგანმანათლებლო რჩევები ელფოსტაზე</p>
+        <form class="newsletter-form">
+            <input type="email" placeholder="თქვენი ელ-ფოსტა / Your email" required>
+            <button type="submit">გამოწერა / Subscribe</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="index.html">მთავარი / Home</a>
+                <a href="about.html">ჩვენს შესახებ / About</a>
+                <a href="services.html">სერვისები / Services</a>
+                <a href="news.html">სიახლეები / News</a>
+                <a href="contact.html">კონტაქტი / Contact</a>
+            </div>
+            <p>&copy; 2026 TutorGE. ყველა უფლება დაცულია.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+        
+        // Category Filter
+        const categoryBtns =

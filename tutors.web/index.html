@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find qualified tutors across Georgia. Quality education accessible to everyone.">
+    <title>TutorGE - ხარისხიანი განათლება ყველასთვის</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #2D5BFF;
+            --secondary-color: #FF6B35;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --background: #FFFFFF;
+            --accent: #FFC107;
+            --light-bg: #F8F9FA;
+            --border: #E0E0E0;
+        }
+        
+        ::selection {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        body {
+            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .tbc-logo img {
+            height: 45px;
+            transition: transform 0.3s ease;
+        }
+        
+        .tbc-logo:hover img {
+            transform: scale(1.05);
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-menu a:hover {
+            color: var(--primary-color);
+        }
+        
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 120px 5% 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+            animation: float 20s linear infinite;
+        }
+        
+        @keyframes float {
+            from { transform: translateY(0); }
+            to { transform: translateY(-100px); }
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+        
+        .btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: var(--primary-color);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        /* How It Works */
+        .how-it-works {
+            padding: 80px 5%;
+            background: var(--light-bg);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+        
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .step-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .step-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .step-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+        
+        .step-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+        
+        /* Popular Subjects */
+        .popular-subjects {
+            padding: 80px 5%;
+            background: white;
+        }
+        
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .subject-card {
+            background: var(--light-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .subject-card:hover {
+            background: white;
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(45, 91, 255, 0.1);
+        }
+        
+        .subject-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .subject-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subject-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        /* Featured Tutors */
+        .featured-tutors {
+            padding: 80px 5%;
+            background: var(--light-bg);
+        }
+        
+        .tutors-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .tutor-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .tutor-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .tutor-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+        
+        .tutor-info {
+            padding: 1.5rem;
+        }
+        
+        .tutor-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tutor-subject {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .tutor-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .stars {
+            color: var(--accent);
+        }
+        
+        .tutor-price {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+        
+        /* Statistics */
+        .statistics {
+            padding: 80px 5%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .stat-item {
+            padding: 1rem;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 5%;
+            background: white;
+        }
+        
+        .testimonials-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .testimonial-card {
+            background: var(--light-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--primary-color);
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            opacity: 0.3;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .author-info h4 {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+        
+        .author-info p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        /* News Section */
+        .news-section {
+            padding: 80px 5%;
+            background: var(--light-bg);
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .news-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .news-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .news-content {
+            padding: 1.5rem;
+        }
+        
+        .news-date {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .news-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+        
+        .news-card p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 5%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 50px 5% 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 70px);
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+                transition: left 0.3s ease;
+                align-items: flex-start;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 80px 5% 60px;
+            }
+            
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+            
+            .steps-container,
+            .subjects-grid,
+            .tutors-container,
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <a href="https://www.tbceducation.ge/" class="tbc-logo" target="_blank" rel="noopener">
+                <img src="https://www.tbceducation.ge/img/logo.svg" alt="TBC Education">
+            </a>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">მთავარი / Home</a></li>
+                <li><a href="about.html">ჩვენს შესახებ / About</a></li>
+                <li><a href="services.html">სერვისები / Services</a></li>
+                <li><a href="news.html">სიახლეები / News</a></li>
+                <li><a href="contact.html">კონტაქტი / Contact</a></li>
+            </ul>
+            
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>ყველასთვის ხელმისაწვდომი ხარისხიანი განათლება</h1>
+            <div class="cta-buttons">
+                <a href="services.html" class="btn btn-primary">რეპეტიტორის ძებნა</a>
+                <a href="contact.html" class="btn btn-secondary">გახდი რეპეტიტორი</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <h2 class="section-title">როგორ მუშაობს</h2>
+        
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3>ძებნა</h3>
+                <p>მოძებნეთ რეპეტიტორი საგნის, ქალაქის და ფასის მიხედვით</p>
+            </div>
+            
+            <div class="step-card">
+                <div class="step-icon">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <h3>შერჩევა</h3>
+                <p>აირჩიეთ გადამოწმებული რეპეტიტორი რეიტინგების და მიმოხილვების მიხედვით</p>
+            </div>
+            
+            <div class="step-card">
+                <div class="step-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3>სწავლა</h3>
+                <p>დაიწყეთ სწავლა ონლაინ ან ოფლაინ. გამოიყენეთ თქვენთვის მოსახერხებელი ფორმატი.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Subjects -->
+    <section class="popular-subjects">
+        <h2 class="section-title">პოპულარული საგნები</h2>
+        <p class="section-subtitle">აირჩიეთ საგანი, რომელშიც გჭირდებათ დახმარება</p>
+        
+        <div class="subjects-grid">
+            <div class="subject-card">
+                <div class="subject-icon">📐</div>
+                <h3>მათემატიკა / Mathematics</h3>
+                <p>150+ რეპეტიტორი</p>
+            </div>
+            
+            <div class="subject-card">
+                <div class="subject-icon">🔬</div>
+                <h3>ფიზიკა / Physics</h3>
+                <p>95+ რეპეტიტორი</p>
+            </div>
+            
+            <div class="subject-card">
+                <div class="subject-icon">🇬🇧</div>
+                <h3>ინგლისური / English</h3>
+                <p>200+ რეპეტიტორი</p>
+            </div>
+            
+            <div class="subject-card">
+                <div class="subject-icon">📚</div>
+                <h3>საერთო გამოცდები</h3>
+                <p>120+ რეპეტიტორი</p>
+            </div>
+            
+            <div class="subject-card">
+                <div class="subject-icon">💻</div>
+                <h3>პროგრამირება</h3>
+                <p>80+ რეპეტიტორი</p>
+            </div>
+            
+            <div class="subject-card">
+                <div class="subject-icon">🧪</div>
+                <h3>ქიმია / Chemistry</h3>
+                <p>70+ რეპეტიტორი</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Tutors -->
+    <section class="featured-tutors">
+        <h2 class="section-title">გამორჩეული რეპეტიტორები</h2>
+        <p class="section-subtitle">გადამოწმებული და მაღალი რეიტინგის მქონე რეპეტიტორები</p>
+        
+        <div class="tutors-container">
+            <div class="tutor-card">
+                <div class="tutor-image">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="tutor-info">
+                    <div class="tutor-name">ნინო გელაშვილი</div>
+                    <div class="tutor-subject">მათემატიკა, ფიზიკა</div>
+                    <div class="tutor-rating">
+                        <span class="stars">★★★★★</span>
+                        <span>4.9 (48 მიმოხილვა)</span>
+                    </div>
+                    <div class="tutor-price">35 ₾/საათი</div>
+                    <a href="services.html" class="btn btn-primary" style="width: 100%; text-align: center;">დათვალიერება</a>
+                </div>
+            </div>
+            
+            <div class="tutor-card">
+                <div class="tutor-image">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="tutor-info">
+                    <div class="tutor-name">გიორგი მაისურაძე</div>
+                    <div class="tutor-subject">ინგლისური ენა</div>
+                    <div class="tutor-rating">
+                        <span class="stars">★★★★★</span>
+                        <span>5.0 (62 მიმოხილვა)</span>
+                    </div>
+                    <div class="tutor-price">30 ₾/საათი</div>
+                    <a href="services.html" class="btn btn-primary" style="width: 100%; text-align: center;">დათვალიერება</a>
+                </div>
+            </div>
+            
+            <div class="tutor-card">
+                <div class="tutor-image">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="tutor-info">
+                    <div class="tutor-name">თამარ ბერიძე</div>
+                    <div class="tutor-subject">საერთო გამოცდები</div>
+                    <div class="tutor-rating">
+                        <span class="stars">★★★★★</span>
+                        <span>4.8 (55 მიმოხილვა)</span>
+                    </div>
+                    <div class="tutor-price">40 ₾/საათი</div>
+                    <a href="services.html" class="btn btn-primary" style="width: 100%; text-align: center;">დათვალიერება</a>
+                </div>
+            </div>
+            
+            <div class="tutor-card">
+                <div class="tutor-image">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="tutor-info">
+                    <div class="tutor-name">ლევან კვირიკაშვილი</div>
+                    <div class="tutor-subject">პროგრამირება</div>
+                    <div class="tutor-rating">
+                        <span class="stars">★★★★★</span>
+                        <span>4.9 (41 მიმოხილვა)</span>
+                    </div

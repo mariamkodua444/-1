@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about TutorGE - Our mission to make quality education accessible across Georgia.">
+    <title>ჩვენს შესახებ / About Us - TutorGE</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #2D5BFF;
+            --secondary-color: #FF6B35;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --background: #FFFFFF;
+            --accent: #FFC107;
+            --light-bg: #F8F9FA;
+            --border: #E0E0E0;
+        }
+        
+        ::selection {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+        
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .tbc-logo img {
+            height: 45px;
+            transition: transform 0.3s ease;
+        }
+        
+        .tbc-logo:hover img {
+            transform: scale(1.05);
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-menu a:hover {
+            color: var(--primary-color);
+        }
+        
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 5% 60px;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Story Section */
+        .story-section {
+            padding: 80px 5%;
+            background: white;
+        }
+        
+        .story-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .story-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+        
+        .story-text p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .story-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 5rem;
+        }
+        
+        /* Mission Section */
+        .mission-section {
+            padding: 80px 5%;
+            background: var(--light-bg);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+        
+        .mission-content {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .mission-content p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--text-light);
+            text-align: center;
+        }
+        
+        /* Values Section */
+        .values-section {
+            padding: 80px 5%;
+            background: white;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .value-card {
+            background: var(--light-bg);
+            padding: 2.5rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .value-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(45, 91, 255, 0.1);
+        }
+        
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 2rem;
+        }
+        
+        .value-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+        
+        .value-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+        
+        /* Team Section */
+        .team-section {
+            padding: 80px 5%;
+            background: var(--light-bg);
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .team-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .team-photo {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+        
+        .team-info {
+            padding: 1.5rem;
+        }
+        
+        .team-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+        
+        .team-role {
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        
+        .team-bio {
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .team-social {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .team-social a {
+            width: 35px;
+            height: 35px;
+            background: var(--light-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .team-social a:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        /* Quality Assurance */
+        .quality-section {
+            padding: 80px 5%;
+            background: white;
+        }
+        
+        .quality-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .quality-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .quality-step {
+            text-align: center;
+            position: relative;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1rem;
+        }
+        
+        .quality-step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+        
+        .quality-step p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        
+        /* Impact Section */
+        .impact-section {
+            padding: 80px 5%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+        
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .impact-card {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .impact-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .impact-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .impact-label {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 5%;
+            background: var(--light-bg);
+            text-align: center;
+        }
+        
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .cta-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+        
+        .cta-content p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            padding: 14px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(45, 91, 255, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 30px 5%;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 70px);
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+                transition: left 0.3s ease;
+                align-items: flex-start;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .story-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .story-text h2 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .page-header {
+                padding: 80px 5% 40px;
+            }
+            
+            .story-image {
+                height: 300px;
+                font-size: 3rem;
+            }
+            
+            .values-grid,
+            .team-grid,
+            .quality-steps,
+            .impact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <a href="https://www.tbceducation.ge/" class="tbc-logo" target="_blank" rel="noopener">
+                <img src="https://www.tbceducation.ge/img/logo.svg" alt="TBC Education">
+            </a>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">მთავარი / Home</a></li>
+                <li><a href="about.html">ჩვენს შესახებ / About</a></li>
+                <li><a href="services.html">სერვისები / Services</a></li>
+                <li><a href="news.html">სიახლეები / News</a></li>
+                <li><a href="contact.html">კონტაქტი / Contact</a></li>
+            </ul>
+            
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>ჩვენს შესახებ / About Us</h1>
+        <p>ჩვენი მიზანია ხარისხიანი განათლების ხელმისაწდომობა საქართველოს ყველა კუთხეში</p>
+    </section>
+
+    <!-- Our Story -->
+    <section class="story-section">
+        <div class="story-content">
+            <div class="story-text">
+                <h2>ჩვენი ისტორია</h2>
+                <p>TutorGE დაარსდა 2026 წელს...</p>
+                <p>ჩვენ აღმოვაჩინეთ, რომ მშობლებს და მოსწავლეებს უჭირდათ კვალიფიციური რეპეტიტორების პოვნა, ხოლო რეპეტიტორებს - სტუდენტების მოძიება. ამ პრობლემის გადასაჭრელად, შევქმენით პლატფორმა, რომელიც აერთიანებს ორივე მხარეს.</p>
+                
+            </div>
+            <div class="story-image">
+                <i class="fas fa-book-reader"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission -->
+    <section class="mission-section">
+        <h2 class="section-title">ჩვენი მიზანი</h2>
+        
+        <div class="mission-content">
+            <p>ჩვენი მიზანია განათლების დემოკრატიზაცია საქართველოს მასშტაბით. ვცდილობთ, რომ თითოეულ მოსწავლეს, მიუხედავად მისი ადგილმდებარეობისა თუ ფინანსური შესაძლებლობებისა, ჰქონდეს წვდომა ხარისხიან რეპეტიტორებზე. ჩვენ ვქმნით პლატფორმას, სადაც ხარისხი, გამჭვირვალობა და ხელმისაწვდომობა წარმოადგენს ჩვენი მუშაობის საფუძველს.</p>
+        </div>
+    </section>
+
+    <!-- Values -->
+    <section class="values-section">
+        <h2 class="section-title">ჩვენი ღირებულებები</h2>
+        
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fas fa-award"></i>
+                </div>
+                <h3>ხარისხი</h3>
+                <p>ჩვენ გვჯერა, რომ განათლება უნდა იყოს ხარისხიანი...</p>
+            </div>
+            
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <h3>ხელმისაწვდომობა</h3>
+                
+            </div>
+            
+            
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h3>ინოვაცია</h3>
+                <p>ჩვენ მუდმივად ვაუმჯობესებთ ჩვენს პლატფორმას, რათა უზრუნველვყოთ საუკეთესო გამოცდილება როგორც მოსწავლეებისთვის, ისე რეპეტიტორებისთვის.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section class="team-section">
+        <h2 class="section-title">ჩვენი გუნდი</h2>
+      
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-photo">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="team-info">
+                    <div class="team-name">სახელი/გვარი</div>
+                    <div class="team-role">დამფუძნებელი</div>
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="team-card">
+                <div class="team-photo">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="team-info">
+                    <div class="team-name">სახელი/გვარი</div>
+                    <div class="team-role">თანადამფუძნებელი</div>
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="team-card">
+                <div class="team-photo">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="team-info">
+                    <div class="team-name">სახელი/გვარი</div>
+                    <div class="team-role">CTO</div>
+                
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quality Assurance -->
+    <section class="quality-section">
+        <h2 class="section-title">ხარისხის უზრუნველყოფა</h2>
+        <p class="section-subtitle">როგორ ვუზრუნველყოფთ ხარისხს</p>
+        
+        <div class="quality-steps">
+            <div class="quality-step">
+                <div class="step-number">1</div>
+                <h3>გადამოწმება</h3>
+                <p>ყველა რეპეტიტორის განათლების დოკუმენტების და იდენტობის გადამოწმება</p>
+            </div>
+            
+            <div class="quality-step">
+                <div class="step-number">2</div>
+                <h3>შეფასება</h3>
+                <p>ინტერვიუ და პროფესიული უნარების შეფასება ჩვენი გუნდის მიერ</p>
+            </div>
+            
+            <div class="quality-step">
+                <div class="step-number">3</div>
+                <h3>რეიტინგი</h3>
+                <p>სტუდენტების მიმოხილვები და რეიტინგები ყოველი სესიის შემდეგ</p>
+            </div>
+            
+            <div class="quality-step">
+                <div class="step-number">4</div>
+                <h3>მონიტორინგი</h3>
+                <p>რეგულარული შეფასება და უკუკავშირი ხარისხის შენარჩუნებისთვის</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact -->
+    <section class="impact-section">
+        <h2 class="section-title">ჩვენი გავლენა</h2>
+        
+        <div class="impact-grid">
+            <div class="impact-card">
+                <div class="impact-icon">👨‍🏫</div>
+                <div class="impact-number">1,500+</div>
+                <div class="impact-label">გადამოწმებული რეპეტიტორი</div>
+            </div>
+            
+            <div class="impact-card">
+                <div class="impact-icon">📚</div>
+                <div class="impact-number">12,000+</div>
+                <div class="impact-label">დასრულებული სესია</div>
+            </div>
+            
+            <div class="impact-card">
+                <div class="impact-icon">🎓</div>
+                <div class="impact-number">5,000+</div>
+                <div class="impact-label">აქტიური სტუდენტი</div>
+            </div>
+            
+            <div class="impact-card">
+                <div class="impact-icon">🌍</div>
+                <div class="impact-number">10+</div>
+                <div class="impact-label">ქალაქი საქართველოში</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class
